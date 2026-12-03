@@ -1746,7 +1746,7 @@ function itemHtml(x,i,extra=""){
       <input class="note" id="n_${esc(x.id)}" placeholder="${ng?"불량 내용을 적어주세요 (필수)":"메모 (선택)"}" value="${esc(d.note||"")}" aria-label="${esc(x.name)} 메모">
       ${(d.photos||[]).length||S.assets?`<div class="phrow">
         ${(d.photos||[]).map((pid,j)=>`<div class="ph"><a href="${esc(EQ.blobUrl(pid))}" data-cap="${esc(x.name)} · ${ng?"불량":"점검"} 사진 ${j+1}"><img src="${esc(EQ.blobUrl(pid))}" alt="${esc(x.name)} 사진 ${j+1}" loading="lazy"></a><button class="phx" data-rmph="${j}" aria-label="사진 ${j+1} 빼기">×</button></div>`).join("")}
-        ${S.assets?`<label class="phadd ${S.uploading[x.id]?"busy":""}">${ICON.cam}${S.uploading[x.id]?`올리는 중… ${S.uploading[x.id]}장`:(ng?"불량 사진":"사진")}<input type="file" accept="image/*" multiple data-ph hidden ${S.uploading[x.id]?"disabled":""}></label>`:""}
+        ${S.assets?`<label class="phadd ${S.uploading[x.id]?"busy":""}">${ICON.cam}${S.uploading[x.id]?`올리는 중… ${S.uploading[x.id]}장`:(ng?"불량 사진":"사진")}<input type="file" accept="image/*" capture="environment" multiple data-ph hidden ${S.uploading[x.id]?"disabled":""}></label>`:""}
         ${guide?`<span class="phhint">${esc(guide)}</span>`:""}
       </div>`:""}
       ${S.admin&&x.src?`<div class="src">근거: ${esc(x.src.replace(/^\[임시 기준·확인 필요\]\s*/,""))}</div>`:""}
@@ -1824,7 +1824,7 @@ function renderIssues(code){
           ${lifeOf(i.eq).length?`<label class="full">교체주기 항목도 '교체 완료'로 기록<select data-fixlife="${esc(i.id)}"><option value="">해당 없음</option>${lifeOf(i.eq).map(l=>`<option value="${esc(l.id)}" ${f.life===l.id?"selected":""}>${esc(l.name)}</option>`).join("")}</select></label>`:""}
           <label class="full">재발 방지 (선택)<input data-fixprev="${esc(i.id)}" value="${esc(f.prevent||"")}" placeholder="예: 월간점검에 피팅 체결 확인 추가"></label>
           <div class="full row">
-            ${S.assets?`<label class="phadd ${up?"busy":""}">${ICON.cam}${up?"올리는 중…":"조치 후 사진"}<input type="file" accept="image/*" multiple data-fixph hidden ${up?"disabled":""}></label>`:""}
+            ${S.assets?`<label class="phadd ${up?"busy":""}">${ICON.cam}${up?"올리는 중…":"조치 후 사진"}<input type="file" accept="image/*" capture="environment" multiple data-fixph hidden ${up?"disabled":""}></label>`:""}
             <button class="btn primary" data-fixdone ${up?"disabled":""}>조치 완료 저장</button>
           </div>
         </div>
