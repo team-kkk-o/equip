@@ -416,6 +416,9 @@ details.adm summary{font-size:14px;color:var(--muted)}
 .item.isng .phhint{color:var(--ng);font-weight:600}
 .src{font-size:12px;color:var(--faint)}
 .refcol{display:flex;flex-direction:column;gap:6px}
+.refchg{border:1.5px dashed var(--accent);border-radius:8px;padding:7px 6px;display:flex;align-items:center;justify-content:center;gap:4px;font-size:12.5px;font-weight:600;color:var(--accent);cursor:pointer;background:var(--surface);text-align:center}
+.refchg.busy{opacity:.6;pointer-events:none}
+.refby{font-size:11px;color:var(--muted);text-align:center;line-height:1.3}
 .ref{display:block;position:relative;border-radius:8px;overflow:hidden;border:1px solid var(--line);background:#fff;aspect-ratio:4/3;max-width:100%}
 .ref img{width:100%;height:100%;object-fit:cover;display:block}
 .ref .cap{position:absolute;left:0;right:0;bottom:0;background:rgba(10,16,20,.72);color:#fff;font-size:12px;font-weight:600;padding:3px 8px;display:flex;justify-content:space-between}
@@ -535,6 +538,85 @@ html[data-offline] .netbar{display:block}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
+<style id="brand-theme">
+/* ===== 동철(DONG CHUEL) 브랜드 테마: 로고 블루 #0050A0 + 딥 네이비 ===== */
+:root{
+  --bg:#e7ecf4; --surface:#ffffff; --sunk:#eff3f9; --ink:#0e1c31; --muted:#4f6079; --faint:#8493a8; --line:#d2dbe8;
+  --accent:#0050a0; --accent-ink:#ffffff; --accent-soft:#e0eaf7;
+  --tag:#5cc2ff; --tag-ink:#03213f;
+  --bar-bg:#0a2a5c; --bar-ink:#f2f6fc; --bar-muted:#a8b9d2; --bar-line:#1d4581;
+  --brand-grad:linear-gradient(125deg,#071f47 0%,#0a3474 48%,#0050a0 100%);
+  --shadow:0 1px 2px rgba(10,42,92,.08),0 6px 18px rgba(10,42,92,.08);
+  --r:14px;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --bg:#06101e; --surface:#0e1c32; --sunk:#0a1628; --ink:#e7eef8; --muted:#9db0c9; --faint:#6f83a0; --line:#1d3253;
+  --accent:#5aa9ff; --accent-ink:#04172f; --accent-soft:#12284a;
+  --tag:#5cc2ff; --tag-ink:#03213f;
+  --bar-bg:#040c19; --bar-ink:#e7eef8; --bar-muted:#8fa3bf; --bar-line:#172b4b;
+  --brand-grad:linear-gradient(125deg,#06173a 0%,#0a2c63 55%,#0b4690 100%); --shadow:none}}
+:root[data-theme="dark"]{
+  --bg:#06101e; --surface:#0e1c32; --sunk:#0a1628; --ink:#e7eef8; --muted:#9db0c9; --faint:#6f83a0; --line:#1d3253;
+  --accent:#5aa9ff; --accent-ink:#04172f; --accent-soft:#12284a;
+  --tag:#5cc2ff; --tag-ink:#03213f;
+  --bar-bg:#040c19; --bar-ink:#e7eef8; --bar-muted:#8fa3bf; --bar-line:#172b4b;
+  --brand-grad:linear-gradient(125deg,#06173a 0%,#0a2c63 55%,#0b4690 100%); --shadow:none}
+
+/* 상단 바: 네이비 그라데이션 + 로고 블루 라인 */
+.appbar{background:var(--brand-grad);border-bottom:0;box-shadow:0 3px 0 #2b8fe8,0 6px 18px rgba(5,25,60,.25)}
+.brand i{background:#fff;color:#0050a0}
+.homebtn{background:rgba(255,255,255,.12)}
+.homebtn[aria-current="page"]{background:#fff;color:#0a2a5c}
+.sesend{border-color:rgba(255,255,255,.3)}
+.sesstart{background:#fff;color:#0a2a5c}
+.scanbtn{box-shadow:0 4px 14px rgba(92,194,255,.35)}
+.roleseg{background:rgba(255,255,255,.12)}
+.roleseg button[aria-pressed="true"]{background:#fff;color:#0a2a5c}
+
+/* 본문 배경: 위쪽은 은은한 블루 */
+body:not(.landing){background:linear-gradient(180deg,#d6e2f2 0,var(--bg) 340px) no-repeat,var(--bg)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body:not(.landing){background:linear-gradient(180deg,#0b1e3a 0,var(--bg) 340px) no-repeat,var(--bg)}}
+
+/* 패널·제목 */
+.panel{border-color:transparent}
+.sechead h2,.linehd h2{padding-left:11px;border-left:4px solid var(--accent);line-height:1.25}
+.pghead h1{color:var(--ink)}
+
+/* 홈 머리 카드: 브랜드 배너 */
+.hero{background:var(--brand-grad);border:0;color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(7,31,71,.28)}
+.hero::after{content:"";position:absolute;right:-90px;top:-120px;width:380px;height:380px;border-radius:50%;border:26px solid rgba(92,194,255,.16);pointer-events:none}
+.hero .logo{border:0;box-shadow:0 6px 18px rgba(0,0,0,.25);position:relative;z-index:1}
+.hero-t{position:relative;z-index:1}
+.hero-t h1{color:#fff}
+.hero .date,.hero .who{color:#bcd0ea}
+.hero .who b{color:#fff}
+.hero .rolechip{background:#5cc2ff;color:#03213f}
+
+/* 큰 버튼 */
+.qrstart{background:linear-gradient(135deg,#0050a0 0%,#0a6fd1 100%);box-shadow:0 8px 22px rgba(0,80,160,.33)}
+.qrstart.red{background:linear-gradient(135deg,#b4232a 0%,#d8433b 100%)}
+.qic{background:#fff;color:#0050a0}
+.btn.primary{background:linear-gradient(135deg,#0050a0,#0a63c2);border-color:#0050a0}
+
+/* 오늘 진행률·메뉴 타일 */
+.today{border:0;border-top:4px solid var(--accent)}
+.mtile{border:0;transition:transform .15s ease,box-shadow .15s ease}
+.mtile:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(10,42,92,.16)}
+.mic{background:linear-gradient(135deg,#e0eaf7,#cfe1f7);color:#0050a0}
+.mtile.alert .mic{background:linear-gradient(135deg,#fde6e3,#fbd2cc)}
+.stats{border:0}
+
+/* 탭·포인트 번호 */
+.tabs{background:#dde6f2;border-color:transparent}
+.tab[aria-selected="true"]{color:#0050a0;box-shadow:0 2px 6px rgba(0,80,160,.18)}
+.stepn{background:#0050a0}
+
+/* 첫 화면(랜딩) */
+.land{background:radial-gradient(110% 70% at 50% 0%,#1462c4 0%,#0a3474 38%,#071f47 72%,#04122b 100%)}
+.land-k{color:#7cc8ff}
+.land-btn{box-shadow:0 10px 28px rgba(92,194,255,.35)}
+</style>
+
 </head>
 <body>
 <div class="netbar" id="netbar">서버에 연결하지 못했습니다 · 마지막으로 받은 자료를 보여주는 중이며, 저장이 안 될 수 있습니다</div>
@@ -583,6 +665,11 @@ html[data-offline] .netbar{display:block}
 </div>
 
 <script>
+/* 새 버전 자동 반영: 깃허브는 화면 파일을 최대 10분 저장해 둠 → 열 때 서버의 최신 파일과 버전을 비교해서 다르면 한 번 새로고침 */
+const APP_VER="2026-12-10b";
+(async()=>{try{const t=await fetch(location.pathname,{cache:"reload"}).then(r=>r.text());const m=t.match(/const APP_VER="([^"]+)"/);
+  if(m&&m[1]!==APP_VER&&sessionStorage.getItem("eqVerReload")!==m[1]){sessionStorage.setItem("eqVerReload",m[1]);
+    await Promise.all(["api.js","config.js"].map(f=>fetch(f,{cache:"reload"}).catch(()=>{})));location.reload();}}catch(e){}})();
 const ARTIFACT_URL = location.origin+location.pathname.replace(/index\.html$/,"");   // QR = 이 앱 주소 + #설비코드
 const PERIODS = {D:{label:"일상", unit:"일"}, W:{label:"주간", unit:"주"}, M:{label:"월간", unit:"월"}, Q:{label:"분기", unit:"분기"}, Y:{label:"연간", unit:"년"}};
 const PK = ["D","W","M","Q","Y"];
@@ -1727,7 +1814,7 @@ function lastVal(x){
 const needVal=(x,d)=>!!x.unit&&d?.r&&!(d.v||"").trim();
 /* 점검 항목 카드 (설비 점검표·포인트 화면 공용) */
 function itemHtml(x,i,extra=""){
-  const d=S.draft[x.id]||{}, refs=x.refPhotos||[], canRef=S.admin&&S.assets, hasRef=refs.length||canRef;
+  const d=S.draft[x.id]||{}, refs=x.refPhotos||[], canRef=S.admin&&S.assets, canField=S.assets&&(S.admin||!!S.ses), hasRef=refs.length||canRef||canField, upRef=S.uploading["ref:"+x.id];
   const bad=outOfRange(x,d.v), ng=d.r==="NG";
   const guide=ng?"불량 부위를 가까이 한 장, 위치가 보이게 한 장 찍어 주세요":(x.photoGuide||"");
   return `
@@ -1753,7 +1840,10 @@ function itemHtml(x,i,extra=""){
     </div>
     ${hasRef?`<div class="refcol">
       ${refs.slice(0,2).map((pid,j)=>`<a class="ref lb" href="${esc(EQ.blobUrl(pid))}" data-cap="${esc(x.name)} · 점검 위치 ${j+1}"><img src="${esc(EQ.blobUrl(pid))}" alt="${esc(x.name)} 점검 위치 ${j+1}" loading="lazy"><span class="cap"><span>점검 위치${refs.length>1?" "+(j+1):""}</span><span>크게</span></span></a>`).join("")}
-      ${canRef?`<label class="refadd">${S.uploading["ref:"+x.id]?"올리는 중…":"＋ 위치 사진"}<input type="file" accept="image/*" multiple data-refph hidden></label>`:""}
+      ${canField&&!refs.length?`<label class="refadd">${upRef?"올리는 중…":"📷 위치 사진 찍기"}<input type="file" accept="image/*" capture="environment" data-refnew hidden ${upRef?"disabled":""}></label>`:""}
+      ${canField&&refs.length?`<label class="refchg ${upRef?"busy":""}">${upRef?"올리는 중…":"📷 위치 사진 바꾸기"}<input type="file" accept="image/*" capture="environment" data-refnew hidden ${upRef?"disabled":""}></label>`:""}
+      ${x.refBy&&x.refAt?`<div class="refby">현장 교체 · ${esc(x.refBy)} ${new Date(x.refAt).getMonth()+1}/${new Date(x.refAt).getDate()}</div>`:""}
+      ${canRef&&refs.length?`<label class="refchg">＋ 사진 추가 (관리자)<input type="file" accept="image/*" multiple data-refph hidden></label>`:""}
     </div>`:""}
   </div>`;
 }
@@ -1858,7 +1948,7 @@ function renderPartAdmin(code){
       <div class="row"><button class="btn ghost" style="padding:4px 10px;font-size:12px" data-edit="${esc(x.id)}">수정</button>
       <button class="btn ghost" style="padding:4px 10px;font-size:12px;color:var(--ng)" data-del="${esc(x.id)}">삭제</button></div></div>`).join("")||`<div class="muted small">항목 없음</div>`}</div></div>`).join("")}
   <form class="form" id="partForm">
-    ${ep&&(ep.refPhotos||[]).length?`<div class="full"><div class="small" style="font-weight:600;margin-bottom:4px">점검 위치 사진 (× 로 빼기)</div><div class="refedit">${ep.refPhotos.map((pid,j)=>`<div class="ph"><img src="${esc(EQ.blobUrl(pid))}" alt="점검 위치 ${j+1}"><button type="button" class="phx" data-refrm="${j}" aria-label="위치 사진 ${j+1} 빼기">×</button></div>`).join("")}</div></div>`:""}
+    ${ep&&(ep.refPhotos||[]).length?`<div class="full"><div class="small" style="font-weight:600;margin-bottom:4px">점검 위치 사진 (× 로 빼기)</div><div class="refedit">${ep.refPhotos.map((pid,j)=>`<div class="ph"><img src="${esc(EQ.blobUrl(pid))}" alt="점검 위치 ${j+1}"><button type="button" class="phx" data-refrm="${j}" aria-label="위치 사진 ${j+1} 빼기">×</button></div>`).join("")}</div>${ep.refBy&&ep.refAt?`<div class="muted small" style="margin-top:4px">현장 교체: ${esc(ep.refBy)} · ${new Date(ep.refAt).toLocaleDateString()}</div>`:""}${(ep.refPrev||[]).length?`<button type="button" class="btn ghost" style="margin-top:6px;padding:4px 10px;font-size:12px" data-refundo>이전 위치 사진으로 되돌리기 (${ep.refPrev.length}개 보관)</button>`:""}</div>`:""}
     <div class="full"><strong>${ep?"점검부위 수정":"점검부위 추가"}</strong></div>
     <label>점검 포인트 (위치)<select id="p_point"><option value="">(지정 안 함)</option>${pointsOf(code).map(p=>`<option value="${esc(p.id)}" ${ep?.point===p.id?"selected":""}>${p.no??""}. ${esc(p.name)}</option>`).join("")}</select></label>
     <label>점검주기<select id="p_period">${PK.map(q=>`<option value="${q}" ${(ep?.period||S.tab)===q?"selected":""}>${PERIODS[q].label}</option>`).join("")}</select></label>
@@ -1882,6 +1972,19 @@ function drawQR(code){
   new QRCode(el,{text:qrUrl(code),width:184,height:184,colorDark:"#000000",colorLight:"#ffffff",correctLevel:QRCode.CorrectLevel.M});
 }
 
+/* 현장에서 점검 위치 사진 바꾸기 (점검 중인 누구나). 첫 번째 위치 사진을 새 사진으로 바꾸고, 이전 사진은 최근 5번까지 보관 → 관리자가 되돌리기 가능 */
+async function replaceRefPhoto(pid,f){
+  if(!f||!S.assets) return;
+  S.uploading["ref:"+pid]=1;render();
+  try{
+    const id=(await S.assets.upload(await shrink(f))).id;
+    const p=S.parts.find(x=>x.id===pid), old=p?.refPhotos||[];
+    const prev=[{ids:old,by:p?.refBy||"",at:p?.refAt||0},...(p?.refPrev||[])].filter(h=>h.ids&&h.ids.length).slice(0,5);
+    await S.db.doc("parts/"+pid).update({refPhotos:[id,...old.slice(1)],refPrev:prev,refBy:S.ses?.name||(S.admin?"관리자":"현장"),refAt:Date.now()});
+    toast("점검 위치 사진을 바꿨습니다");
+  }catch(e){toast("바꾸지 못했습니다: "+(e.message||e.code));}
+  delete S.uploading["ref:"+pid];render();
+}
 async function addRefPhotos(pid,files){
   if(!files.length||!S.assets) return;
   S.uploading["ref:"+pid]=files.length;render();
@@ -2017,6 +2120,11 @@ function bindEquip(code){
   bindLife(code);
   document.querySelectorAll(".mk").forEach(m=>m.addEventListener("click",ev=>{if(S.mapEdit)ev.preventDefault();}));
   document.querySelectorAll("[data-refph]").forEach(inp=>inp.addEventListener("change",ev=>addRefPhotos(inp.closest(".item").dataset.part,[...ev.target.files])));
+  document.querySelectorAll("[data-refnew]").forEach(inp=>inp.addEventListener("change",ev=>{collectInputs();replaceRefPhoto(inp.closest(".item").dataset.part,ev.target.files[0]);}));
+  document.querySelectorAll("[data-refundo]").forEach(b=>b.onclick=async()=>{
+    const p=S.parts.find(x=>x.id===S.editPart);const h=p?.refPrev?.[0];if(!h) return;
+    try{await S.db.doc("parts/"+p.id).update({refPhotos:h.ids,refPrev:p.refPrev.slice(1),refBy:h.by||{__delete__:true},refAt:h.at||{__delete__:true}});toast("이전 위치 사진으로 되돌렸습니다");}catch(e){toast("저장하지 못했습니다");}
+  });
   document.querySelectorAll("[data-refrm]").forEach(b=>b.onclick=async()=>{
     const p=S.parts.find(x=>x.id===S.editPart);if(!p) return;
     const arr=[...(p.refPhotos||[])];arr.splice(+b.dataset.refrm,1);
