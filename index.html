@@ -539,82 +539,84 @@ html[data-offline] .netbar{display:block}
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
 </style>
 <style id="brand-theme">
-/* ===== 동철(DONG CHUEL) 브랜드 테마: 로고 블루 #0050A0 + 딥 네이비 ===== */
-:root{
-  --bg:#e7ecf4; --surface:#ffffff; --sunk:#eff3f9; --ink:#0e1c31; --muted:#4f6079; --faint:#8493a8; --line:#d2dbe8;
-  --accent:#0050a0; --accent-ink:#ffffff; --accent-soft:#e0eaf7;
+/* ===== 동철(DONG CHUEL) 브랜드 테마 v2: 네이비 배경 + 로고 블루 ===== */
+:root,:root[data-theme="light"],:root[data-theme="dark"]{
+  --bg:#0a1a33; --surface:#112a4d; --sunk:#0c2142; --ink:#eef3fb; --muted:#a9bbd4; --faint:#7389a8; --line:#21406d;
+  --accent:#4da3ff; --accent-ink:#04172f; --accent-soft:#163762;
   --tag:#5cc2ff; --tag-ink:#03213f;
-  --bar-bg:#0a2a5c; --bar-ink:#f2f6fc; --bar-muted:#a8b9d2; --bar-line:#1d4581;
-  --brand-grad:linear-gradient(125deg,#071f47 0%,#0a3474 48%,#0050a0 100%);
-  --shadow:0 1px 2px rgba(10,42,92,.08),0 6px 18px rgba(10,42,92,.08);
-  --r:14px;
+  --ok:#5fd08e; --ok-bg:#123a2b; --todo:#f5b14c; --todo-bg:#3a2c12; --ng:#ff7a72; --ng-bg:#43191c;
+  --bar-bg:#061328; --bar-ink:#eef3fb; --bar-muted:#93a8c6; --bar-line:#1a3560;
+  --brand-grad:linear-gradient(125deg,#0a3a80 0%,#0050a0 55%,#1678d6 100%);
+  --shadow:0 2px 4px rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.18);
+  --r:14px; color-scheme:dark;
 }
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
-  --bg:#06101e; --surface:#0e1c32; --sunk:#0a1628; --ink:#e7eef8; --muted:#9db0c9; --faint:#6f83a0; --line:#1d3253;
-  --accent:#5aa9ff; --accent-ink:#04172f; --accent-soft:#12284a;
-  --tag:#5cc2ff; --tag-ink:#03213f;
-  --bar-bg:#040c19; --bar-ink:#e7eef8; --bar-muted:#8fa3bf; --bar-line:#172b4b;
-  --brand-grad:linear-gradient(125deg,#06173a 0%,#0a2c63 55%,#0b4690 100%); --shadow:none}}
-:root[data-theme="dark"]{
-  --bg:#06101e; --surface:#0e1c32; --sunk:#0a1628; --ink:#e7eef8; --muted:#9db0c9; --faint:#6f83a0; --line:#1d3253;
-  --accent:#5aa9ff; --accent-ink:#04172f; --accent-soft:#12284a;
-  --tag:#5cc2ff; --tag-ink:#03213f;
-  --bar-bg:#040c19; --bar-ink:#e7eef8; --bar-muted:#8fa3bf; --bar-line:#172b4b;
-  --brand-grad:linear-gradient(125deg,#06173a 0%,#0a2c63 55%,#0b4690 100%); --shadow:none}
+  --bg:#0a1a33; --surface:#112a4d; --sunk:#0c2142; --ink:#eef3fb; --muted:#a9bbd4; --faint:#7389a8; --line:#21406d;
+  --accent:#4da3ff; --accent-ink:#04172f; --accent-soft:#163762; --tag:#5cc2ff; --tag-ink:#03213f;
+  --ok:#5fd08e; --ok-bg:#123a2b; --todo:#f5b14c; --todo-bg:#3a2c12; --ng:#ff7a72; --ng-bg:#43191c;
+  --bar-bg:#061328; --bar-ink:#eef3fb; --bar-muted:#93a8c6; --bar-line:#1a3560;
+  --shadow:0 2px 4px rgba(0,0,0,.18),0 10px 24px rgba(0,0,0,.18)}}
 
-/* 상단 바: 네이비 그라데이션 + 로고 블루 라인 */
-.appbar{background:var(--brand-grad);border-bottom:0;box-shadow:0 3px 0 #2b8fe8,0 6px 18px rgba(5,25,60,.25)}
+/* 배경: 깊은 네이비, 위쪽에 로고 블루 빛 */
+body:not(.landing){background:radial-gradient(120% 420px at 50% -60px,#123f80 0%,rgba(18,63,128,0) 70%) no-repeat,linear-gradient(180deg,#0b1f3f 0,#0a1a33 520px) no-repeat,#0a1a33}
+
+/* 상단 바 */
+.appbar{background:linear-gradient(90deg,#061328 0%,#0a2a5c 100%);border-bottom:0;box-shadow:0 2px 0 #2b8fe8,0 8px 22px rgba(0,0,0,.35)}
 .brand i{background:#fff;color:#0050a0}
-.homebtn{background:rgba(255,255,255,.12)}
+.homebtn{background:rgba(255,255,255,.10)}
 .homebtn[aria-current="page"]{background:#fff;color:#0a2a5c}
-.sesend{border-color:rgba(255,255,255,.3)}
+.sesend{border-color:rgba(255,255,255,.28)}
 .sesstart{background:#fff;color:#0a2a5c}
-.scanbtn{box-shadow:0 4px 14px rgba(92,194,255,.35)}
-.roleseg{background:rgba(255,255,255,.12)}
+.scanbtn{box-shadow:0 4px 16px rgba(92,194,255,.35)}
+.roleseg{background:rgba(255,255,255,.10)}
 .roleseg button[aria-pressed="true"]{background:#fff;color:#0a2a5c}
 
-/* 본문 배경: 위쪽은 은은한 블루 */
-body:not(.landing){background:linear-gradient(180deg,#d6e2f2 0,var(--bg) 340px) no-repeat,var(--bg)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) body:not(.landing){background:linear-gradient(180deg,#0b1e3a 0,var(--bg) 340px) no-repeat,var(--bg)}}
+/* 카드·패널: 네이비 유리판 느낌 */
+.panel,.today,.mtile,.stats,.item,.hero{border:1px solid rgba(120,170,235,.16)}
+.panel,.today,.mtile,.stats{background:linear-gradient(180deg,#132f56 0%,#102847 100%)}
+.sechead h2,.linehd h2{padding-left:11px;border-left:4px solid #4da3ff;line-height:1.25}
 
-/* 패널·제목 */
-.panel{border-color:transparent}
-.sechead h2,.linehd h2{padding-left:11px;border-left:4px solid var(--accent);line-height:1.25}
-.pghead h1{color:var(--ink)}
-
-/* 홈 머리 카드: 브랜드 배너 */
-.hero{background:var(--brand-grad);border:0;color:#fff;position:relative;overflow:hidden;box-shadow:0 10px 30px rgba(7,31,71,.28)}
-.hero::after{content:"";position:absolute;right:-90px;top:-120px;width:380px;height:380px;border-radius:50%;border:26px solid rgba(92,194,255,.16);pointer-events:none}
-.hero .logo{border:0;box-shadow:0 6px 18px rgba(0,0,0,.25);position:relative;z-index:1}
+/* 홈 머리 카드: 로고 블루 배너 */
+.hero{background:var(--brand-grad);color:#fff;position:relative;overflow:hidden;box-shadow:0 12px 32px rgba(0,30,80,.45)}
+.hero::after{content:"";position:absolute;right:-90px;top:-120px;width:380px;height:380px;border-radius:50%;border:26px solid rgba(255,255,255,.10);pointer-events:none}
+.hero .logo{border:0;box-shadow:0 6px 18px rgba(0,0,0,.3);position:relative;z-index:1}
 .hero-t{position:relative;z-index:1}
 .hero-t h1{color:#fff}
-.hero .date,.hero .who{color:#bcd0ea}
+.hero .date,.hero .who{color:#d3e3f7}
 .hero .who b{color:#fff}
-.hero .rolechip{background:#5cc2ff;color:#03213f}
+.hero .rolechip{background:#fff;color:#0050a0}
 
 /* 큰 버튼 */
-.qrstart{background:linear-gradient(135deg,#0050a0 0%,#0a6fd1 100%);box-shadow:0 8px 22px rgba(0,80,160,.33)}
-.qrstart.red{background:linear-gradient(135deg,#b4232a 0%,#d8433b 100%)}
+.qrstart{background:linear-gradient(135deg,#1668c9 0%,#2a8fe8 100%);color:#fff;box-shadow:0 10px 26px rgba(22,104,201,.4)}
+a.qrstart{color:#fff}
+.qrstart.red{background:linear-gradient(135deg,#b4232a 0%,#e0483f 100%);box-shadow:0 10px 26px rgba(180,35,42,.35)}
 .qic{background:#fff;color:#0050a0}
-.btn.primary{background:linear-gradient(135deg,#0050a0,#0a63c2);border-color:#0050a0}
+.btn.primary{background:linear-gradient(135deg,#1668c9,#2a8fe8);border-color:#1668c9;color:#fff}
+a.btn.primary{color:#fff}
 
 /* 오늘 진행률·메뉴 타일 */
-.today{border:0;border-top:4px solid var(--accent)}
-.mtile{border:0;transition:transform .15s ease,box-shadow .15s ease}
-.mtile:hover{transform:translateY(-2px);box-shadow:0 10px 24px rgba(10,42,92,.16)}
-.mic{background:linear-gradient(135deg,#e0eaf7,#cfe1f7);color:#0050a0}
-.mtile.alert .mic{background:linear-gradient(135deg,#fde6e3,#fbd2cc)}
-.stats{border:0}
+.today{border-top:4px solid #4da3ff}
+.mtile{transition:transform .15s ease,box-shadow .15s ease,border-color .15s ease}
+.mtile:hover{transform:translateY(-2px);border-color:#4da3ff;box-shadow:0 14px 30px rgba(0,0,0,.35)}
+.mic{background:rgba(77,163,255,.16);color:#7cc0ff}
+.mtile.alert .mic{background:rgba(255,122,114,.16);color:#ff8a82}
 
-/* 탭·포인트 번호 */
-.tabs{background:#dde6f2;border-color:transparent}
-.tab[aria-selected="true"]{color:#0050a0;box-shadow:0 2px 6px rgba(0,80,160,.18)}
-.stepn{background:#0050a0}
+/* 탭·번호 */
+.tabs{background:#0c2142;border-color:rgba(120,170,235,.16)}
+.tab[aria-selected="true"]{background:#1d4479;color:#fff;box-shadow:0 2px 8px rgba(0,0,0,.3)}
+.stepn{background:#4da3ff;color:#04172f}
 
 /* 첫 화면(랜딩) */
 .land{background:radial-gradient(110% 70% at 50% 0%,#1462c4 0%,#0a3474 38%,#071f47 72%,#04122b 100%)}
 .land-k{color:#7cc8ff}
 .land-btn{box-shadow:0 10px 28px rgba(92,194,255,.35)}
+
+/* 흰 글씨가 올라가는 진한 상태색 (네이비 배경용) */
+.seg.ok.on,.pt.st-done .ptno,.bigchk{background:#1f9d5c;border-color:#1f9d5c;color:#fff}
+.seg.ng.on,.pt.st-ng .ptno,.btnred,.repgo,.alertbar,.mandel.armed,.vtabs .b.ng,.mb.ng{background:#d93a33;border-color:#d93a33;color:#fff}
+.vtabs .b.todo,.mb.todo{background:#c97a10;color:#fff}
+.mb{background:#3b5a86}
+.ref{background:#0c2142}
 </style>
 
 </head>
@@ -666,7 +668,7 @@ body:not(.landing){background:linear-gradient(180deg,#d6e2f2 0,var(--bg) 340px) 
 
 <script>
 /* 새 버전 자동 반영: 깃허브는 화면 파일을 최대 10분 저장해 둠 → 열 때 서버의 최신 파일과 버전을 비교해서 다르면 한 번 새로고침 */
-const APP_VER="2026-12-10b";
+const APP_VER="2026-12-10c";
 (async()=>{try{const t=await fetch(location.pathname,{cache:"reload"}).then(r=>r.text());const m=t.match(/const APP_VER="([^"]+)"/);
   if(m&&m[1]!==APP_VER&&sessionStorage.getItem("eqVerReload")!==m[1]){sessionStorage.setItem("eqVerReload",m[1]);
     await Promise.all(["api.js","config.js"].map(f=>fetch(f,{cache:"reload"}).catch(()=>{})));location.reload();}}catch(e){}})();
